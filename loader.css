@@ -1,0 +1,4 @@
+/* loader.css */
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:2500}
+.spinner{width:60px;height:60px;border-radius:50%;border:6px solid rgba(255,255,255,0.06);border-top:6px solid var(--accent);animation:spin .9s linear infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}

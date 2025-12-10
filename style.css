@@ -1,0 +1,83 @@
+/* ========== style.css ========== */
+/* GLOBAL */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif}
+:root{
+  --bg:#0d0d0d;
+  --card:#1a1a1a;
+  --muted:#bdbdbd;
+  --accent:#6a9df8;
+  --glass: rgba(255,255,255,0.03);
+}
+body{
+  background:var(--bg);
+  color:#e5e5e5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+a{color:inherit}
+
+/* PAGE TRANSITION */
+.page{opacity:0;animation:fadeIn .45s forwards ease-in-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fade-out{animation:fadeOut .28s forwards ease-in-out}
+@keyframes fadeOut{from{opacity:1}to{opacity:0;transform:translateY(10px)}}
+
+/* NAVBAR */
+header{position:fixed;top:0;left:0;width:100%;background:#07070966;backdrop-filter:blur(8px);z-index:1200;padding:12px 0}
+.nav-container{width:92%;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo {display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo svg{width:36px;height:36px;display:block}
+.nav-links{display:flex;gap:22px;list-style:none}
+.nav-links a{color:#dcdcdc;text-decoration:none;padding:6px 8px;border-radius:6px;transition:all .18s}
+.nav-links a:hover{color:var(--bg);background:var(--accent)}
+
+/* HERO with parallax */
+.hero{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;padding:0 6%;text-align:center;overflow:hidden}
+.hero-inner{position:relative;z-index:6;max-width:960px}
+.hero h2{font-size:40px;line-height:1.05;margin-bottom:12px}
+.hero h2 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:18px;margin-bottom:20px}
+.btn{display:inline-block;padding:12px 28px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;transition:all .25s}
+.btn:hover{background:var(--accent);color:var(--bg);transform:translateY(-4px)}
+
+/* Parallax layers (background shapes) */
+.parallax-layer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.layer-1{width:1200px;height:900px;background:radial-gradient(circle at 20% 20%, rgba(106,157,248,0.12), transparent 25%), linear-gradient(120deg, rgba(106,157,248,0.05), transparent 40%);filter:blur(60px);z-index:1;opacity:.7}
+.layer-2{width:900px;height:700px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(106,157,248,0.04));filter:blur(28px);z-index:2;opacity:.6}
+.layer-3{width:520px;height:520px;background:linear-gradient(180deg, rgba(106,157,248,0.06), transparent);border-radius:18px;z-index:3;opacity:.9;mix-blend-mode:screen}
+
+/* SECTIONS */
+.section{padding:110px 10%}
+h2{font-size:28px;margin-bottom:14px;color:#fff}
+
+/* SKILLS GRID (tilt-enabled) */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px}
+.skill-box{background:var(--card);border:1px solid rgba(255,255,255,0.03);padding:18px;border-radius:12px;text-align:center;cursor:default;transition:transform .25s,box-shadow .25s, border-color .25s;transform-style:preserve-3d;will-change:transform}
+.skill-box .icon{font-size:26px;color:var(--accent);display:block;margin-bottom:8px}
+.skill-box .label{font-weight:600;color:#e9eefc}
+
+/* PROJECT GRID (tilt) */
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.project-card{background:var(--card);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03);transition:transform .25s,box-shadow .25s;transform-style:preserve-3d}
+
+/* 3D TILT shadow */
+.tilt-shadow{box-shadow: 0 10px 30px rgba(2,6,23,0.6)}
+
+/* CONTACT ICONS (big clickable boxes) */
+.contact-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.contact-btn{background:var(--card);padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);text-decoration:none;color:var(--accent);display:inline-flex;align-items:center;gap:10px;transition:transform .18s,box-shadow .18s}
+.contact-btn i{font-size:18px}
+.contact-btn:hover{transform:translateY(-6px);box-shadow:0 14px 36px rgba(0,0,0,0.6);border-color:var(--accent);background:#081029}
+
+/* FOOTER */
+footer{padding:30px 0;text-align:center;color:#999;background:transparent;border-top:1px solid rgba(255,255,255,0.02)}
+
+/* RESPONSIVE */
+@media(max-width:900px){.hero h2{font-size:32px}}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero{padding:0 20px}
+  .section{padding:80px 6%}
+}
